@@ -1,0 +1,11 @@
+# captures seules : les touches viennent de [play] selftest (clavier)
+@timeout 0
+@sleep 9000
+@shot q09
+@sleep 6000
+@shot q15
+@sleep 5000
+@shot q20
+@sleep 6000
+@shot q26
+@pass

@@ -1,0 +1,45 @@
+# sshd : demarrage -> titre -> selection de fichier -> nouveau fichier (nom auto via [applet] swkbd_text) -> debut du jeu
+@timeout 0
+@log scenario jeu2 : debut
+@sleep 10000
+press PLUS for 8
+@sleep 4000
+press A for 8
+@sleep 4000
+press A for 8
+@sleep 5000
+@shot j01_fichiers
+stick left 0 -0.9 for 20
+@sleep 1500
+stick left 0 0.9 for 20
+@sleep 1500
+@shot j01b_curseur
+press A for 12
+@sleep 5000
+@shot j02_apres_nom
+press A for 12
+@sleep 5000
+@shot j03
+press A for 12
+@sleep 6000
+@shot j04
+press A for 12
+@sleep 8000
+@shot j05
+press A for 12
+@sleep 8000
+@shot j06
+press A for 12
+@sleep 8000
+@shot j07
+press A for 12
+@sleep 8000
+@shot j08
+press A for 12
+@sleep 8000
+@shot j09
+press A for 12
+@sleep 8000
+@shot j10_fin
+@log scenario jeu2 : fin
+@pass

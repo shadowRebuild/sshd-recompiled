@@ -1,0 +1,44 @@
+# sshd : demarrage -> ecran titre -> menu, puis exploration du menu (A repetes, croix directionnelle).
+@timeout 0
+@log scenario titre2 : debut
+@sleep 10000
+press PLUS for 8
+@sleep 4000
+@shot m01_titre
+press A for 8
+@sleep 4000
+@shot m02
+press A for 8
+@sleep 5000
+@shot m03_menu
+press A for 12
+@sleep 4000
+@shot m04_A
+press A for 12
+@sleep 4000
+@shot m05_A
+press DOWN for 8
+@sleep 1500
+@shot m06_bas
+press A for 12
+@sleep 4000
+@shot m07_A
+press UP for 8
+@sleep 1500
+press RIGHT for 8
+@sleep 1500
+@shot m08_droite
+press A for 12
+@sleep 5000
+@shot m09_A
+press A for 12
+@sleep 5000
+@shot m10_A
+press A for 12
+@sleep 8000
+@shot m11_A
+press A for 12
+@sleep 8000
+@shot m12_fin
+@log scenario titre2 : fin
+@pass

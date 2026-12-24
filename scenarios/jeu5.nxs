@@ -1,0 +1,294 @@
+# sshd : nouvelle partie, 4 min de A (ouverture), puis essais de deplacement / camera avec captures avant-apres
+@timeout 0
+@log scenario jeu5 : debut
+@sleep 10000
+press PLUS for 8
+@sleep 4000
+press A for 8
+@sleep 4000
+press A for 8
+@sleep 5000
+@shot j01_fichiers
+stick left 0 -0.9 for 20
+@sleep 1500
+stick left 0 0.9 for 20
+@sleep 1500
+@shot j01b_curseur
+press A for 12
+@sleep 5000
+@shot j02_apres_nom
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k016
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k032
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k048
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k064
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k080
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k096
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k112
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k128
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k144
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k160
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k176
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k192
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k208
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k224
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k240
+@sleep 3000
+@shot m00_avant
+stick left 0 0.9 for 120
+@shot m01_avance_pendant
+@sleep 1000
+@shot m02_avance_apres
+stick left 0.9 0 for 60
+@sleep 800
+@shot m03_droite
+stick right 0.9 0 for 60
+@sleep 800
+@shot m04_camera
+stick left 0 -0.9 for 120
+@sleep 800
+@shot m05_recule
+press A for 10
+@sleep 2000
+@shot m06_A
+@log scenario jeu5 : fin
+@pass

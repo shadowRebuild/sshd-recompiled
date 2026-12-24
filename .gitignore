@@ -1,0 +1,33 @@
+# Fichiers du jeu et tout ce qui en dérive : ne jamais publier
+exefs/
+romfs/
+gen/
+gen_cmp/
+generated/
+*.nso
+*.nca
+*.nsp
+*.xci
+*.exe
+*.pdb
+*.map
+*.lib
+*.obj
+build/
+shader_cache/
+shaders/
+bc7_cache/
+save/
+save_test/
+ttout/
+shots/
+captures/
+out/
+*.sav
+*.png
+*.log
+
+# Divers
+__pycache__/
+*.pyc
+controls.ini*

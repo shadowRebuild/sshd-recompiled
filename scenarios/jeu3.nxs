@@ -1,0 +1,276 @@
+# sshd : nouvelle partie puis 4 min de A toutes les 2 s (dialogues d'ouverture), capture toutes les 16 s
+@timeout 0
+@log scenario jeu3 : debut
+@sleep 10000
+press PLUS for 8
+@sleep 4000
+press A for 8
+@sleep 4000
+press A for 8
+@sleep 5000
+@shot j01_fichiers
+stick left 0 -0.9 for 20
+@sleep 1500
+stick left 0 0.9 for 20
+@sleep 1500
+@shot j01b_curseur
+press A for 12
+@sleep 5000
+@shot j02_apres_nom
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k016
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k032
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k048
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k064
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k080
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k096
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k112
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k128
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k144
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k160
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k176
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k192
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k208
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k224
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+press A for 6
+@sleep 2000
+@shot k240
+@log scenario jeu3 : fin
+@pass

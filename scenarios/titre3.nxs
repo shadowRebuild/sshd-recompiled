@@ -1,0 +1,39 @@
+# sshd : menu de selection de fichier, essais stick gauche / droit / Y (recentrage du pointeur)
+@timeout 0
+@log scenario titre3 : debut
+@sleep 10000
+press PLUS for 8
+@sleep 4000
+press A for 8
+@sleep 4000
+press A for 8
+@sleep 5000
+@shot n01_menu
+stick left 0 -0.9 for 20
+@sleep 1500
+@shot n02_stickG_bas
+stick left 0 0.9 for 20
+@sleep 1500
+@shot n03_stickG_haut
+press Y for 10
+@sleep 1500
+@shot n04_Y
+stick right 0 -0.9 for 30
+@sleep 1500
+@shot n05_stickD_bas
+press A for 12
+@sleep 4000
+@shot n06_A
+press Y for 10
+@sleep 1000
+press A for 12
+@sleep 4000
+@shot n07_YA
+press ZL for 10
+@sleep 1500
+@shot n08_ZL
+press A for 12
+@sleep 6000
+@shot n09_fin
+@log scenario titre3 : fin
+@pass

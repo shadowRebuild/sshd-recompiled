@@ -1,0 +1,14 @@
+; Exemple de reglages de sshd.exe. Copier en sshd.ini et adapter les chemins.
+[nvn]
+shader_cache = <dossier de travail>\shader_cache\spirv
+
+[fs]
+save_dir = <dossier de travail>\save
+
+[sshd]
+; vitesse du jeu : 1 = vitesse de la Switch (recommande), 1.5 / 2 = plus rapide
+game_speed = 1
+
+[gfx]
+; 1 = respecte l'intervalle de presentation demande par le jeu (indispensable pour la bonne vitesse)
+present_interval_pacing = 1

@@ -1,0 +1,24 @@
+# test manette Xbox virtuelle : le A final vient du bouton du bas (south) ; avec label_abxy = 1 il doit donner le A Switch
+keydown vpad attach xbox
+@timeout 0
+# keyup sans effet : met le scenario en mode fusion (le clavier reel reste actif)
+keyup F12
+@sleep 10000
+press PLUS for 8
+@sleep 4000
+press A for 8
+@sleep 4000
+press A for 8
+@sleep 5000
+stick left 0 -0.9 for 20
+@sleep 1500
+stick left 0 0.9 for 20
+@sleep 1500
+@shot z_curseur
+@sleep 1500
+keydown vpad button south 1
+@sleep 300
+keydown vpad button south 0
+@sleep 8000
+@shot z_apres_entree
+@pass

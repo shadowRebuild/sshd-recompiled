@@ -1,0 +1,45 @@
+# sshd : charger la partie sauvegardee par jeu3 puis tester deplacement (stick gauche) et camera (stick droit)
+@timeout 0
+@log scenario jeu4 : debut
+@sleep 10000
+press PLUS for 8
+@sleep 4000
+press A for 8
+@sleep 4000
+press A for 8
+@sleep 5000
+@shot j01_fichiers
+stick left 0 -0.9 for 20
+@sleep 1500
+stick left 0 0.9 for 20
+@sleep 1500
+@shot j01b_curseur
+press A for 10
+@sleep 4000
+@shot c01
+press A for 10
+@sleep 4000
+@shot c02
+press A for 10
+@sleep 10000
+@shot c03
+press A for 10
+@sleep 10000
+@shot c04_avant
+stick left 0 0.9 for 150
+@sleep 500
+@shot c05_avance
+stick left 0.9 0 for 90
+@sleep 500
+@shot c06_droite
+stick right 0.9 0 for 90
+@sleep 500
+@shot c07_camera
+press B for 10
+@sleep 1500
+@shot c08_B
+stick left 0 -0.9 for 150
+@sleep 500
+@shot c09_recule
+@log scenario jeu4 : fin
+@pass

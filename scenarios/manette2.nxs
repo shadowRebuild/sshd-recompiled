@@ -1,0 +1,19 @@
+# manette Xbox virtuelle sur l'ecran titre : east (doit donner B, rien ne change) puis south (doit donner A, ecran suivant)
+keyup F12
+keydown vpad attach xbox
+@timeout 0
+@sleep 10000
+press PLUS for 8
+@sleep 4000
+@shot v1_titre
+keydown vpad button east 1
+@sleep 300
+keydown vpad button east 0
+@sleep 3000
+@shot v2_apres_east
+keydown vpad button south 1
+@sleep 300
+keydown vpad button south 0
+@sleep 4000
+@shot v3_apres_south
+@pass

@@ -1,0 +1,8 @@
+# Sites de code de SSHD (nxrecomp lift --sites), adresses invitées complètes.
+# entryhook : point d'accroche par image du mode play du runtime (clavier, souris, limiteur d'images).
+# main 0x7100ed5708 : mise à jour des manettes (seule fonction qui appelle nn::hid::GetNpadState), appelée par vtable.
+entryhook 7100ed5708
+
+# inline : vitesse du jeu ([sshd] game_speed). main 0x710104a4fc : str s0, [x8, #0xd38], le pas de logique par image
+# (0,5 en mode 60 images/s, 1,0 en mode 30), calcule juste avant ; le runtime le multiplie par le facteur choisi.
+inline 710104a4fc
