@@ -742,6 +742,105 @@ index 3f5aeed..cf286a9 100644
          // More than a tick behind (the host stalled us): restart the grid here rather than firing a burst of catch-up signals.
          if (std::chrono::steady_clock::now() > next + kPeriod) {
              t0 = std::chrono::steady_clock::now();
+diff --git a/tools/textures/src/a2b.cpp b/tools/textures/src/a2b.cpp
+index 17aea81..801bd17 100644
+--- a/tools/textures/src/a2b.cpp
++++ b/tools/textures/src/a2b.cpp
+@@ -11,6 +11,7 @@
+ #include <atomic>
+ #include <chrono>
+ #include <cstring>
++#include <map>
+ #include <mutex>
+ #include <string>
+ #include <thread>
+@@ -118,6 +119,49 @@ void parallel_for(size_t count, int threads, F&& fn) {
+     for (auto& th : pool) th.join();
+ }
+ 
++// Decoder contexts kept between calls. Building one fills the block mode and partition tables of its block size, which costs far more
++// than decoding a small mip level, and a texture has up to a dozen levels. A context is used by one thread at a time (thread count 1:
++// astcenc resets it at the start of each decompress call).
++struct ContextPool {
++    std::mutex mu;
++    std::map<uint32_t, std::vector<astcenc_context*>> idle;
++    static constexpr size_t kMaxIdle = 16;   // per profile and block size
++    astcenc_context* take(uint32_t key, const astcenc_config& cfg) {
++        {
++            std::lock_guard<std::mutex> lock(mu);
++            auto& v = idle[key];
++            if (!v.empty()) {
++                astcenc_context* c = v.back();
++                v.pop_back();
++                return c;
++            }
++        }
++        astcenc_context* c = nullptr;
++        return g_astc.context_alloc(&cfg, 1, &c, nullptr) == ASTCENC_SUCCESS ? c : nullptr;
++    }
++    void give(uint32_t key, astcenc_context* c) {
++        {
++            std::lock_guard<std::mutex> lock(mu);
++            auto& v = idle[key];
++            if (v.size() < kMaxIdle) {
++                v.push_back(c);
++                return;
++            }
++        }
++        g_astc.context_free(c);
++    }
++};
++ContextPool& contexts() {
++    static ContextPool* p = new ContextPool;   // never destroyed: worker threads may still decode while the process ends
++    return *p;
++}
++
++// Threads worth starting for `items` of work when one thread should get at least `per_thread` of them.
++int worth_threads(int threads, uint64_t items, uint64_t per_thread) {
++    if (threads <= 0) threads = (int)std::max(1u, std::thread::hardware_concurrency());
++    return (int)std::min<uint64_t>((uint64_t)threads, std::max<uint64_t>(1, items / per_thread));
++}
++
+ double now_s() {
+     using namespace std::chrono;
+     return duration<double>(steady_clock::now().time_since_epoch()).count();
+@@ -192,7 +236,8 @@ a2b_status a2b_decode_astc_rgba8(const a2b_input* in, const void* data, size_t d
+     if (g_astc.config_init(prof, bw, bh, 1, ASTCENC_PRE_FASTEST, ASTCENC_FLG_DECOMPRESS_ONLY, &cfg) != ASTCENC_SUCCESS)
+         return A2B_ERR_ARGS;
+ 
+-    if (threads <= 0) threads = (int)std::max(1u, std::thread::hardware_concurrency());
++    threads = worth_threads(threads, (uint64_t)w * h, 32768);
++    const uint32_t ctx_key = ((uint32_t)prof << 16) | (bw << 8) | bh;
+     const int nthreads = (int)std::min<size_t>((size_t)threads, bands);
+     std::vector<astcenc_context*> ctx(nthreads, nullptr);
+     std::atomic<int> failed{0};
+@@ -200,7 +245,7 @@ a2b_status a2b_decode_astc_rgba8(const a2b_input* in, const void* data, size_t d
+ 
+     parallel_for(bands, nthreads, [&](size_t band, int t) {
+         if (failed.load()) return;
+-        if (!ctx[t] && g_astc.context_alloc(&cfg, 1, &ctx[t], nullptr) != ASTCENC_SUCCESS) { failed = 1; return; }
++        if (!ctx[t] && !(ctx[t] = contexts().take(ctx_key, cfg))) { failed = 1; return; }
+         const uint32_t by0 = (uint32_t)band * rows_per_band, by1 = std::min(blocks_y, by0 + rows_per_band);
+         const uint32_t y0 = by0 * bh, y1 = std::min(h, by1 * bh);
+         uint8_t* slice = rgba + (size_t)y0 * w * 4;
+@@ -211,7 +256,7 @@ a2b_status a2b_decode_astc_rgba8(const a2b_input* in, const void* data, size_t d
+         if (g_astc.decompress(ctx[t], src, len, &img, &swz, 0) != ASTCENC_SUCCESS) failed = 1;
+     });
+     for (auto* c : ctx)
+-        if (c) g_astc.context_free(c);
++        if (c) contexts().give(ctx_key, c);
+     if (stats) {
+         stats->decode_seconds = now_s() - t0;
+         stats->astc_isa = g_astc.isa;
+@@ -296,7 +341,7 @@ a2b_status a2b_encode_bc7(uint32_t width, uint32_t height, const uint8_t* rgba,
+     constexpr uint32_t kChunk = 64;  // blocks per bc7e call
+     const uint32_t chunks_per_row = (bx + kChunk - 1) / kChunk;
+     const size_t tasks = (size_t)by * chunks_per_row;
+-    const int threads = opt ? opt->threads : 0;
++    const int threads = worth_threads(opt ? opt->threads : 0, (uint64_t)bx * by, quality <= 1 ? 4096 : 128);
+     parallel_for(tasks, threads, [&](size_t task, int) {
+         const uint32_t row = (uint32_t)(task / chunks_per_row), c0 = (uint32_t)(task % chunks_per_row) * kChunk;
+         const uint32_t n = std::min(kChunk, bx - c0);
 diff --git a/runtime/src/media/webm_reader.cpp b/runtime/src/media/webm_reader.cpp
 new file mode 100644
 index 0000000..111a022

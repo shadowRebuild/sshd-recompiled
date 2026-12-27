@@ -150,7 +150,17 @@ extern "C" void h_sshd_rtld_flag(::Ctx* c) {
     c->x[2] = flag;
 }
 
+// Un clic dans la console Windows (mode "Edition rapide") suspend toute ecriture vers elle : le premier
+// avertissement du journal figerait alors le jeu. On desactive ce mode au demarrage.
+static void disable_console_quick_edit() {
+    HANDLE in = CreateFileW(L"CONIN$", GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (in == INVALID_HANDLE_VALUE) return;
+    DWORD mode = 0;
+    if (GetConsoleMode(in, &mode)) SetConsoleMode(in, (mode & ~static_cast<DWORD>(ENABLE_QUICK_EDIT_MODE)) | ENABLE_EXTENDED_FLAGS);
+    CloseHandle(in);
+}
 int main(int argc, char** argv) {
+    disable_console_quick_edit();
     // Le pilote DirectInput de SDL bloque SDL_Init sur certaines machines (enumeration des peripheriques HID sans fin) : les manettes
     // passent par HIDAPI (PS4/PS5/Switch), RawInput et WGI (XInput). Il reste activable : SDL_JOYSTICK_DIRECTINPUT=1 dans l'environnement.
     if (!std::getenv("SDL_JOYSTICK_DIRECTINPUT")) _putenv_s("SDL_JOYSTICK_DIRECTINPUT", "0");
