@@ -1,0 +1,116 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "SSHD Recomp",
+  "repo": "shadowRebuild/sshd-recompiled",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your game, version 1.0.1 (.nup, or the folder with exefs and romfs)",
+      "help": "The Legend of Zelda: Skyward Sword HD, dumped from your own Switch.",
+      "formats": [{ "type": "file", "extensions": ["nup"] }, { "type": "folder" }],
+      "check": { "nup_build_id": "5441af3c89f97e1d25a8ccf14c742bf82336d8a8", "ids": ["01002DA013484000"] }
+    }
+  ],
+  "prepare": {
+    "program": ["SSHDRecomp.exe"],
+    "args": ["--prepare", "--game={input:game}", "--data={data}"],
+    "label": "Builds the game and its shaders from your copy",
+    "done": ["{data}/game/sshd.exe", "{data}/game/build.json", "{data}/cache/shader_cache/spirv/results.tsv"],
+    "options": [
+      {
+        "id": "vs_build_tools",
+        "label": "Microsoft C++ build tools",
+        "note": "Needed to build the game: downloaded from Microsoft if this PC doesn't have them. Nothing is installed.",
+        "required": true,
+        "args": ["--accept-vs-license"],
+        "license": { "name": "Microsoft Visual Studio license terms", "url": "https://visualstudio.microsoft.com/license-terms/" }
+      }
+    ]
+  },
+  "start": {
+    "program": ["SSHDRecomp.exe"],
+    "args": ["--play", "--game={input:game}", "--data={data}"],
+    "opens": "game"
+  },
+  "saves": ["{data}/saves"],
+  "folders": {
+    "logs": [{ "path": "{data}/logs" }],
+    "saves": [{ "path": "{data}/saves" }]
+  },
+  "actions": [
+    { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
+    { "id": "logs", "label": "Open Logs Folder", "open": "logs" }
+  ],
+  "exit_codes": {
+    "20": "The game isn't built yet. Press Set Up Again on the game's page.",
+    "21": "Your copy of the game isn't where it was. Pick it again on the game's page."
+  },
+  "config": [
+    { "id": "main", "format": "ini", "file": [{ "path": "{data}/game/controls.ini", "if": "{data}/game/controls.ini" }] },
+    { "id": "game", "format": "ini", "file": [{ "path": "{data}/game/sshd.ini", "if": "{data}/game/sshd.ini" }] }
+  ],
+  "settings": [
+    {
+      "id": "window_mode",
+      "label": "Window",
+      "group": "Display",
+      "choices": [
+        { "label": "Windowed", "set": { "display/window_mode": "windowed" } },
+        { "label": "Borderless", "set": { "display/window_mode": "borderless" } },
+        { "label": "Fullscreen", "set": { "display/window_mode": "exclusive" } }
+      ],
+      "defaults": { "display/window_mode": "windowed" }
+    },
+    {
+      "id": "vsync",
+      "label": "V-Sync",
+      "group": "Display",
+      "choices": [
+        { "label": "Off", "set": { "display/vsync": "0" } },
+        { "label": "On", "set": { "display/vsync": "1" } }
+      ],
+      "defaults": { "display/vsync": "0" }
+    },
+    {
+      "id": "fps_show",
+      "label": "Frame Rate Counter",
+      "group": "Display",
+      "choices": [
+        { "label": "Off", "set": { "fps/show": "0" } },
+        { "label": "On", "set": { "fps/show": "1" } }
+      ],
+      "defaults": { "fps/show": "0" }
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "group": "Sound",
+      "slider": { "key": "audio/volume", "min": 0, "max": 1, "step": 0.05, "format": "%.2f" },
+      "defaults": { "audio/volume": "1" }
+    },
+    {
+      "id": "mute_unfocused",
+      "label": "Mute in the Background",
+      "group": "Sound",
+      "choices": [
+        { "label": "Off", "set": { "audio/mute_unfocused": "0" } },
+        { "label": "On", "set": { "audio/mute_unfocused": "1" } }
+      ],
+      "defaults": { "audio/mute_unfocused": "0" }
+    },
+    {
+      "id": "game_speed",
+      "label": "Game Speed",
+      "help": "1 is the Switch's speed. Higher values speed up the whole game.",
+      "group": "Gameplay",
+      "in": "game",
+      "advanced": true,
+      "slider": { "key": "sshd/game_speed", "min": 0.5, "max": 2, "step": 0.25, "format": "%.2f" },
+      "defaults": { "sshd/game_speed": "1" }
+    }
+  ],
+  "system": {
+    "windows": { "version": "10", "graphics": { "vulkan": "1.3" } }
+  }
+}
