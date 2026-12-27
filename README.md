@@ -1,6 +1,6 @@
 # SSHD Recomp
 
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<a href="https://recomplauncher.com/game/sshd-recompiled"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 Portage Windows x64 natif et non officiel de **The Legend of Zelda: Skyward Sword HD** (Switch, v1.0.1), construit sur votre PC à partir de **votre propre copie** du jeu, avec le runtime open source [Recompia](https://github.com/Dittobyte/Recompia) (nxrecomp + nxrt).
 
